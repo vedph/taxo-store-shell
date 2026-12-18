@@ -216,6 +216,9 @@ export class TaxoStoreEditor implements OnDestroy {
           pageSize,
           cacheSize: 100,
           hasMockRoot: false,
+          // the API provides hasChildren for root nodes, so there is no need
+          // to request the children of each of them on reset
+          trustHasChildren: true,
         },
       );
       this.nodes$ = this._store.nodes$;

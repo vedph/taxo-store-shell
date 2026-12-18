@@ -234,6 +234,33 @@ describe('TaxoStoreEditor', () => {
     expect(el().querySelector('.empty-message')).toBeNull();
   });
 
+  it('should not request the children of root nodes until expanded', async () => {
+    await setup();
+    expect((await nodes()).map((n) => n.hasChildren)).toEqual(
+      [1, 2].map((id) => api.nodes.some((n) => n.parentId === id)),
+    );
+    expect(api.getRootNodes).toHaveBeenCalledTimes(1);
+    expect(api.getNodes).not.toHaveBeenCalled();
+
+    component.reset();
+    await settle();
+    expect(api.getRootNodes).toHaveBeenCalledTimes(2);
+    expect(api.getNodes).not.toHaveBeenCalled();
+
+    component.onToggleExpanded(await nodeById(1));
+    await settle();
+    expect(api.getNodes).toHaveBeenCalledTimes(1);
+    expect((await nodeById(1)).expanded).toBe(true);
+  });
+
+  it('should request only root nodes when filtering', async () => {
+    await setup();
+    component.onFilterChange({ label: 'a' });
+    await settle();
+    expect(api.getNodes).toHaveBeenCalledTimes(1);
+    expect(api.getNodes.mock.lastCall![0].isRoot).toBe(true);
+  });
+
   it('should show empty message when no nodes', async () => {
     api.nodes = [];
     await setup();

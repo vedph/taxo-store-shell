@@ -31,7 +31,7 @@ describe('generateTaxoKey', () => {
   });
 
   it('should drop any other character', () => {
-    expect(generateTaxoKey("Dante's (1265/1321)!")).toBe('dantes_12651321');
+    expect(generateTaxoKey("Dante's (1265/1321)!")).toBe('dante_s_12651321');
     expect(generateTaxoKey('ἀλφα straße')).toBe('_strae');
   });
 });

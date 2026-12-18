@@ -1,5 +1,11 @@
 # History
 
+## 1.3.1
+
+- 2026-12-18:
+  - updated `@myrmidon/paged-data-browsers` to 6.0.2, which is now the minimum version required by `@myrmidon/taxo-store-editor`.
+  - `@myrmidon/taxo-store-editor`: `TaxoStoreEditor` no longer requests the children of each root node whenever the tree is reset, because the API already tells whether they have any.
+
 ## 1.3.0
 
 - 2026-10-16: ⚠️ generic node features replace node flags (requires TaxoStore API with node features):
